@@ -1,0 +1,707 @@
+<Window x:Class="VideoFPSPlus.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VideoFPS+" Height="800" Width="880"
+        MinWidth="720" MinHeight="620"
+        WindowStyle="None" ResizeMode="CanResize" AllowsTransparency="True"
+        Background="Transparent" WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="WindowBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF151A29" Offset="0" />
+            <GradientStop Color="#FF1B2236" Offset="0.55" />
+            <GradientStop Color="#FF202945" Offset="1" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="AccentBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF8157F7" Offset="0" />
+            <GradientStop Color="#FF5B7CFA" Offset="0.55" />
+            <GradientStop Color="#FF39B6F0" Offset="1" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="AccentHoverBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF9269FF" Offset="0" />
+            <GradientStop Color="#FF6C8BFF" Offset="0.55" />
+            <GradientStop Color="#FF4AC6FF" Offset="1" />
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="CardBrush" Color="#FF1C2335" />
+        <SolidColorBrush x:Key="CardBorderBrush" Color="#FF2C3650" />
+        <SolidColorBrush x:Key="CardBorderHoverBrush" Color="#FF6C7CF0" />
+        <SolidColorBrush x:Key="TrackBrush" Color="#FF2A3248" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#FF8791AC" />
+        <SolidColorBrush x:Key="TextBrush" Color="#FFF0F4FF" />
+        <SolidColorBrush x:Key="GreenBrush" Color="#FF5DD99A" />
+        <SolidColorBrush x:Key="RedBrush" Color="#FFFF8B8B" />
+
+        <Style x:Key="CardTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        </Style>
+
+        <Style x:Key="CardHint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="Margin" Value="0,3,0,0" />
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource CardBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="18,14" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+
+        <ControlTemplate x:Key="WindowButtonTemplate" TargetType="Button">
+            <Border x:Name="Bd" Background="Transparent" CornerRadius="8">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  TextBlock.Foreground="{TemplateBinding Foreground}" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="#FF2B3550" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="#FF39456A" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style x:Key="WindowButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Template" Value="{StaticResource WindowButtonTemplate}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <ControlTemplate x:Key="SegmentRadioTemplate" TargetType="RadioButton">
+            <Border x:Name="Bd" Background="Transparent" CornerRadius="8" Height="34" Padding="18,0">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  TextBlock.Foreground="{TemplateBinding Foreground}"
+                                  TextBlock.FontSize="12.5" TextBlock.FontWeight="SemiBold" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="#FF2B3550" />
+                </Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentBrush}" />
+                    <Setter Property="Foreground" Value="White" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style x:Key="SegmentRadioStyle" TargetType="RadioButton">
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template" Value="{StaticResource SegmentRadioTemplate}" />
+        </Style>
+
+        <ControlTemplate x:Key="PrimaryButtonTemplate" TargetType="Button">
+            <Border x:Name="Bd" CornerRadius="12" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                <Border.Effect>
+                    <DropShadowEffect Color="#FF5C63F0" BlurRadius="18" ShadowDepth="0" Opacity="0.35" />
+                </Border.Effect>
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  TextBlock.Foreground="{TemplateBinding Foreground}"
+                                  TextBlock.FontSize="{TemplateBinding FontSize}"
+                                  TextBlock.FontWeight="{TemplateBinding FontWeight}" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter TargetName="Bd" Property="Opacity" Value="0.85" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="Bd" Property="Background" Value="#FF333C55" />
+                    <Setter TargetName="Bd" Property="Opacity" Value="0.65" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Template" Value="{StaticResource PrimaryButtonTemplate}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <ControlTemplate x:Key="SecondaryButtonTemplate" TargetType="Button">
+            <Border x:Name="Bd" Background="#FF26304A" BorderBrush="#FF3E4B70" BorderThickness="1" CornerRadius="10" Padding="12,0">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  TextBlock.Foreground="{TemplateBinding Foreground}"
+                                  TextBlock.FontSize="{TemplateBinding FontSize}"
+                                  TextBlock.FontWeight="{TemplateBinding FontWeight}" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="#FF303C5C" />
+                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource CardBorderHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="#FF222B44" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="Bd" Property="Opacity" Value="0.45" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Template" Value="{StaticResource SecondaryButtonTemplate}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <ControlTemplate x:Key="DarkCheckBoxTemplate" TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border x:Name="Box" Width="16" Height="16" CornerRadius="4" Background="#FF232C42"
+                        BorderBrush="#FF3E4B70" BorderThickness="1">
+                    <TextBlock x:Name="Mark" Text="✓" Foreground="White" FontSize="11"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                </Border>
+                <ContentPresenter Margin="7,0,0,0" VerticalAlignment="Center"
+                                  TextBlock.Foreground="{TemplateBinding Foreground}"
+                                  TextBlock.FontSize="11.5" />
+            </StackPanel>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="Box" Property="Background" Value="#FF5B7CFA" />
+                    <Setter TargetName="Box" Property="BorderBrush" Value="#FF7C8CFA" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style x:Key="DarkCheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template" Value="{StaticResource DarkCheckBoxTemplate}" />
+        </Style>
+
+        <ControlTemplate x:Key="ComboBoxToggleTemplate" TargetType="ToggleButton">
+            <Border x:Name="Bd" Background="#FF232C42" BorderBrush="#FF3E4B70" BorderThickness="1" CornerRadius="10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="30" />
+                    </Grid.ColumnDefinitions>
+                    <Path Grid.Column="1" Data="M 0 0 L 5 5 L 10 0" Stroke="#FFB8C5E8" StrokeThickness="1.6"
+                          HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource CardBorderHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource CardBorderHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="Bd" Property="Opacity" Value="0.5" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="ComboBoxItemTemplate" TargetType="ComboBoxItem">
+            <Border x:Name="Bd" Background="Transparent" CornerRadius="7" Padding="12,7" Margin="2">
+                <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"
+                                  TextBlock.Foreground="{TemplateBinding Foreground}"
+                                  TextBlock.FontSize="{TemplateBinding FontSize}" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsHighlighted" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="#FF33416A" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="#FF3B4C7D" />
+                    <Setter Property="Foreground" Value="White" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style x:Key="NiceComboBox" TargetType="ComboBox">
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="MaxDropDownHeight" Value="200" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="Toggle" Template="{StaticResource ComboBoxToggleTemplate}"
+                                          Focusable="False" ClickMode="Press"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                            <ContentPresenter x:Name="ContentSite" IsHitTestVisible="False" Margin="12,0,30,0"
+                                              HorizontalAlignment="Left" VerticalAlignment="Center"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              TextBlock.Foreground="{TemplateBinding Foreground}" />
+                            <Popup x:Name="Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True" Focusable="False" PopupAnimation="Slide">
+                                <Border Background="#FF232C42" BorderBrush="#FF3E4B70" BorderThickness="1"
+                                        CornerRadius="10" Padding="4" Margin="0,4,0,0"
+                                        MinWidth="{TemplateBinding ActualWidth}">
+                                    <ScrollViewer SnapsToDevicePixels="True">
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Template" Value="{StaticResource ComboBoxItemTemplate}" />
+        </Style>
+
+        <ControlTemplate x:Key="DarkTextBoxTemplate" TargetType="TextBox">
+            <Border x:Name="Bd" Background="#FF232C42" BorderBrush="#FF3E4B70" BorderThickness="1" CornerRadius="9">
+                <ScrollViewer x:Name="PART_ContentHost" Margin="9,0"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource CardBorderHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource CardBorderHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="Bd" Property="Opacity" Value="0.5" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style x:Key="DarkTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="CaretBrush" Value="{StaticResource TextBrush}" />
+            <Setter Property="SelectionBrush" Value="#FF6C7CF0" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template" Value="{StaticResource DarkTextBoxTemplate}" />
+        </Style>
+
+        <Style x:Key="DarkListBoxStyle" TargetType="ListBox">
+            <Setter Property="Background" Value="#FF232C42" />
+            <Setter Property="BorderBrush" Value="#FF3E4B70" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Height" Value="76" />
+        </Style>
+
+        <Style x:Key="NiceProgress" TargetType="ProgressBar">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Border Background="{StaticResource TrackBrush}" CornerRadius="5" ClipToBounds="True">
+                            <Grid>
+                                <Border x:Name="PART_Track" />
+                                <Border x:Name="PART_Indicator" HorizontalAlignment="Left"
+                                        Background="{StaticResource AccentBrush}" CornerRadius="5" />
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Border x:Name="RootBorder" Margin="12" CornerRadius="20" Background="{StaticResource WindowBrush}"
+                BorderBrush="#FF2A344E" BorderThickness="1"
+                MouseLeftButtonDown="RootBorder_MouseLeftButtonDown">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" Opacity="0.6" BlurRadius="30" ShadowDepth="8" />
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid x:Name="Header" Grid.Row="0" Height="76" Margin="26,8,22,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="42" Height="42" CornerRadius="12" Background="{StaticResource AccentBrush}">
+                        <TextBlock Text="▶" FontSize="18" Foreground="White" HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" Margin="2,0,0,0" />
+                    </Border>
+                    <StackPanel Margin="14,0,0,0">
+                        <TextBlock Text="VideoFPS+" FontSize="21" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                        <TextBlock Text="Интерполяция видео и изображений · RIFE + FFmpeg" FontSize="11.5"
+                                   Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,0,0">
+                    <Button x:Name="MinimizeButton" Style="{StaticResource WindowButtonStyle}" Content="—"
+                            Click="MinimizeButton_Click" ToolTip="Свернуть" />
+                    <Button x:Name="MaximizeButton" Style="{StaticResource WindowButtonStyle}" Content="□"
+                            Click="MaximizeButton_Click" ToolTip="Развернуть / вернуть в окно" Margin="6,0,0,0" />
+                    <Button x:Name="CloseButton" Style="{StaticResource WindowButtonStyle}" Content="✕"
+                            Click="CloseButton_Click" ToolTip="Закрыть" Margin="6,0,0,0" />
+                </StackPanel>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          Margin="0,2,0,0">
+                <StackPanel Margin="26,4,26,0">
+                    <Border Background="#FF171E30" CornerRadius="11" Padding="4" Margin="0,0,0,12"
+                            HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="VideoModeRadio" Content="Видео" Style="{StaticResource SegmentRadioStyle}"
+                                         IsChecked="True" Checked="VideoModeRadio_Checked" />
+                            <RadioButton x:Name="ImagesModeRadio" Content="Картинки" Style="{StaticResource SegmentRadioStyle}"
+                                         Margin="4,0,0,0" Checked="ImagesModeRadio_Checked" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel x:Name="VideoPanel">
+                        <Border x:Name="VideoCard" Style="{StaticResource CardStyle}" AllowDrop="True"
+                                DragEnter="VideoCard_DragEnter" DragLeave="VideoCard_DragLeave" Drop="VideoCard_Drop">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Text="1 · Исходное видео" Style="{StaticResource CardTitle}" />
+                                    <TextBlock x:Name="VideoPathText" Text="Перетащите файл или нажмите кнопку"
+                                               Style="{StaticResource CardHint}" TextTrimming="CharacterEllipsis"
+                                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                </StackPanel>
+                                <Button x:Name="PickVideoButton" Grid.Column="1" Content="Выбрать видео"
+                                        Style="{StaticResource SecondaryButtonStyle}" Click="PickVideoButton_Click"
+                                        VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="230" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Text="2 · Множитель FPS" Style="{StaticResource CardTitle}" />
+                                    <TextBlock Text="Интерполяция между соседними кадрами"
+                                               Style="{StaticResource CardHint}" />
+                                </StackPanel>
+                                <ComboBox x:Name="ModeCombo" Grid.Column="1" Style="{StaticResource NiceComboBox}"
+                                          Height="38" VerticalAlignment="Center" SelectedIndex="0">
+                                    <ComboBoxItem Content="Удвоить FPS (2X)" IsSelected="True" />
+                                    <ComboBoxItem Content="Учетверить (4X)" />
+                                </ComboBox>
+
+                                <Grid Grid.Row="1" Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="105" />
+                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="74" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Исходный FPS" Style="{StaticResource FieldLabel}" />
+                                    <ComboBox x:Name="SourceFpsModeCombo" Grid.Column="1" Height="34"
+                                              Style="{StaticResource NiceComboBox}" SelectedIndex="0"
+                                              SelectionChanged="SourceFpsModeCombo_SelectionChanged">
+                                        <ComboBoxItem Content="Авто (из файла)" IsSelected="True" />
+                                        <ComboBoxItem Content="Вручную" />
+                                    </ComboBox>
+                                    <TextBox x:Name="SourceFpsBox" Grid.Column="2" Text="30" Height="34"
+                                             Margin="8,0,0,0" IsEnabled="False" Style="{StaticResource DarkTextBoxStyle}"
+                                             ToolTip="Например 30, если в файле 4 FPS, но это запись экрана" />
+                                    <TextBlock Grid.Column="3" Text="переопределяет FPS исходника"
+                                               Style="{StaticResource FieldLabel}" Margin="10,0,0,0" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ImagesPanel" Visibility="Collapsed">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Как пользоваться режимами «Картинки»" Style="{StaticResource CardTitle}" />
+                                <TextBlock Style="{StaticResource CardHint}" LineHeight="19" Margin="0,8,0,0">
+                                    <Run Text="1 · Один кадр (PNG) — выберите ровно 2 картинки; t = 0,50 даёт середину, 0,20 — ближе к первой." />
+                                    <LineBreak />
+                                    <Run Text="2 · K кадров между двумя — те же 2 картинки + число K; на выходе A + K новых кадров + B (видео)." />
+                                    <LineBreak />
+                                    <Run Text="3 · Видео из N картинок — от 3 файлов; 2X/4X, порядок меняется стрелками ↑ ↓." />
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Border x:Name="ImagesCard" Style="{StaticResource CardStyle}" AllowDrop="True"
+                                DragEnter="ImagesCard_DragEnter" DragLeave="ImagesCard_DragLeave" Drop="ImagesCard_Drop">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="1 · Изображения" Style="{StaticResource CardTitle}" />
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                                    <Button x:Name="PickImagesButton" Content="Выбрать файлы"
+                                            Style="{StaticResource SecondaryButtonStyle}" Click="PickImagesButton_Click" />
+                                    <Button x:Name="PickImagesFolderButton" Content="Выбрать папку"
+                                            Style="{StaticResource SecondaryButtonStyle}" Click="PickImagesFolderButton_Click"
+                                            Margin="8,0,0,0" />
+                                </StackPanel>
+                                <Grid Grid.Row="2" Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ListBox x:Name="ImagesList" Style="{StaticResource DarkListBoxStyle}"
+                                             ToolTip="Порядок можно менять стрелками справа" />
+                                    <Button x:Name="MoveUpButton" Grid.Column="1" Content="↑" Width="30"
+                                            Style="{StaticResource SecondaryButtonStyle}" Click="MoveUpButton_Click" />
+                                    <Button x:Name="MoveDownButton" Grid.Column="2" Content="↓" Width="30"
+                                            Style="{StaticResource SecondaryButtonStyle}" Click="MoveDownButton_Click"
+                                            Margin="6,0,0,0" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="2 · Режим интерполяции" Style="{StaticResource CardTitle}" />
+
+                                <Grid Grid.Row="1" Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="105" />
+                                        <ColumnDefinition Width="250" />
+                                        <ColumnDefinition Width="70" />
+                                        <ColumnDefinition Width="170" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Способ" Style="{StaticResource FieldLabel}" />
+                                    <ComboBox x:Name="SubModeCombo" Grid.Column="1" Height="36"
+                                              Style="{StaticResource NiceComboBox}"
+                                              SelectionChanged="SubModeCombo_SelectionChanged">
+                                        <ComboBoxItem Content="Один кадр (PNG)" />
+                                        <ComboBoxItem Content="K кадров между двумя" />
+                                        <ComboBoxItem Content="Видео из N картинок" />
+                                    </ComboBox>
+                                    <TextBlock Grid.Column="2" Text="FPS ×" Style="{StaticResource FieldLabel}"
+                                               Margin="10,0,0,0" />
+                                    <ComboBox x:Name="ImagesFactorCombo" Grid.Column="3" Height="36"
+                                              Style="{StaticResource NiceComboBox}" SelectedIndex="0">
+                                        <ComboBoxItem Content="2X" IsSelected="True" />
+                                        <ComboBoxItem Content="4X" />
+                                    </ComboBox>
+                                </Grid>
+
+                                <Grid x:Name="FramesBetweenPanel" Grid.Row="2" Margin="0,8,0,0" Visibility="Collapsed">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="105" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Кадров K" Style="{StaticResource FieldLabel}" />
+                                    <TextBox x:Name="FramesBetweenBox" Grid.Column="1" Text="8" Height="34"
+                                             Style="{StaticResource DarkTextBoxStyle}" />
+                                    <TextBlock Grid.Column="2" Text="1–60 · между первой и второй картинкой"
+                                               Style="{StaticResource FieldLabel}" Margin="10,0,0,0" />
+                                </Grid>
+
+                                <Grid x:Name="TimeStepPanel" Grid.Row="3" Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="105" />
+                                        <ColumnDefinition Width="170" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Позиция t" Style="{StaticResource FieldLabel}" />
+                                    <Slider x:Name="TimeStepSlider" Grid.Column="1" Minimum="0.05" Maximum="0.95"
+                                            Value="0.5" TickFrequency="0.05" IsSnapToTickEnabled="True"
+                                            Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"
+                                            ValueChanged="TimeStepSlider_ValueChanged" />
+                                    <TextBlock x:Name="TimeStepValueText" Grid.Column="2" Text="0.50"
+                                               Style="{StaticResource FieldLabel}" Margin="10,0,0,0" />
+                                </Grid>
+
+                                <Grid Grid.Row="4" Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <Grid Margin="0,0,12,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="60" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="Модель" Style="{StaticResource FieldLabel}" />
+                                            <ComboBox x:Name="ModelCombo" Grid.Column="1" Height="36"
+                                                      Style="{StaticResource NiceComboBox}" />
+                                        </Grid>
+                                        <Grid Margin="0,8,12,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="60" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="GPU" Style="{StaticResource FieldLabel}" />
+                                            <ComboBox x:Name="GpuCombo" Grid.Column="1" Height="36"
+                                                      Style="{StaticResource NiceComboBox}" SelectedIndex="0">
+                                                <ComboBoxItem Content="Авто" IsSelected="True" />
+                                                <ComboBoxItem Content="GPU 0" />
+                                                <ComboBoxItem Content="GPU 1" />
+                                                <ComboBoxItem Content="CPU (-1)" />
+                                            </ComboBox>
+                                        </Grid>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                        <CheckBox x:Name="TtaXCheck" Content="-x  пространственный TTA"
+                                                  Style="{StaticResource DarkCheckBoxStyle}" Margin="0,0,0,8" />
+                                        <CheckBox x:Name="TtaZCheck" Content="-z  временной TTA"
+                                                  Style="{StaticResource DarkCheckBoxStyle}" Margin="0,0,0,8" />
+                                        <CheckBox x:Name="UhdCheck" Content="-u  режим UHD"
+                                                  Style="{StaticResource DarkCheckBoxStyle}" Margin="0,0,0,8" />
+                                        <Grid Margin="0,0,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="46" />
+                                                <ColumnDefinition Width="76" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="FPS" Style="{StaticResource FieldLabel}" />
+                                            <TextBox x:Name="OutputFpsBox" Grid.Column="1" Text="30" Height="34"
+                                                     Style="{StaticResource DarkTextBoxStyle}" />
+                                            <TextBlock Grid.Column="2" Text="для видео" Style="{StaticResource FieldLabel}"
+                                                       Margin="10,0,0,0" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <Border Style="{StaticResource CardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="3 · Результат" Style="{StaticResource CardTitle}" />
+                                    <TextBlock x:Name="OutputPathText" Text="Путь запросим при запуске"
+                                               Style="{StaticResource CardHint}" TextTrimming="CharacterEllipsis"
+                                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                </StackPanel>
+                                <Button x:Name="PickOutputButton" Grid.Column="1" Content="Выбрать файл"
+                                        Style="{StaticResource SecondaryButtonStyle}" Click="PickOutputButton_Click"
+                                        VerticalAlignment="Center" />
+                            </Grid>
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,0">
+                                <CheckBox x:Name="SavePngCheck" Content="Сохранить PNG-кадры"
+                                          Style="{StaticResource DarkCheckBoxStyle}" />
+                                <Button x:Name="PickPngFolderButton" Content="Папка PNG"
+                                        Style="{StaticResource SecondaryButtonStyle}" Height="30"
+                                        Click="PickPngFolderButton_Click" Margin="14,0,8,0" />
+                                <TextBlock x:Name="PngFolderText" Text="не выбрана" Style="{StaticResource FieldLabel}"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource CardStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="4 · RIFE" Style="{StaticResource CardTitle}" />
+                                <TextBox x:Name="RifePathBox" Style="{StaticResource DarkTextBoxStyle}" Height="34"
+                                         Margin="0,6,0,0" TextChanged="RifePathBox_TextChanged"
+                                         ToolTip="Папка rife-ncnn-vulkan-20221029-windows или путь к rife-ncnn-vulkan.exe. Пусто — автопоиск." />
+                            </StackPanel>
+                            <Button x:Name="PickRifeButton" Grid.Column="1" Content="Выбрать папку"
+                                    Style="{StaticResource SecondaryButtonStyle}" Click="PickRifeButton_Click"
+                                    VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <DockPanel>
+                                <TextBlock x:Name="PercentText" Text="0%" DockPanel.Dock="Right"
+                                           Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="8,0,0,0" />
+                                <TextBlock x:Name="StatusText" Text="Готов к работе" FontSize="12.5"
+                                           Foreground="{StaticResource TextBrush}" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
+                            <ProgressBar x:Name="ProgressBar" Grid.Row="1" Height="9" Minimum="0" Maximum="100"
+                                         Value="0" Margin="0,12,0,0" Style="{StaticResource NiceProgress}" />
+                            <TextBlock x:Name="ToolStatusText" Grid.Row="2" Margin="0,12,0,0" FontSize="11">
+                                 <Run Text="Утилиты: " Foreground="#FF8791AC" />
+                                 <Run x:Name="FfmpegStatusRun" Text="проверка…" Foreground="#FF8791AC" />
+                            </TextBlock>
+                        </Grid>
+                    </Border>
+
+                    <Button x:Name="StartButton" Content="Старт" Style="{StaticResource PrimaryButtonStyle}"
+                            Height="50" Click="StartButton_Click" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <TextBlock Grid.Row="2" Margin="0,0,0,12" TextAlignment="Center" FontSize="10.5"
+                       Foreground="#FF66718C"
+                       Text="Временные файлы удаляются автоматически · 4X и -s требуют моделей rife-v4" />
+        </Grid>
+        </Border>
+
+    </Grid>
+</Window>
